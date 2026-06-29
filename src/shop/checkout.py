@@ -6,6 +6,7 @@ not yet applied.
 """
 
 from shop.orders import line_items_total
+from shop.pricing import discount_rate, tax_rate
 
 
 def final_total(items, tier, region):
@@ -15,3 +16,23 @@ def final_total(items, tier, region):
     are not yet wired in.
     """
     return line_items_total(items)
+
+
+def order_summary(items, tier, region):
+    """Return a dict summarising the order with subtotal, discount, tax, and total.
+
+    subtotal = line_items_total(items)
+    discount = subtotal * discount_rate(tier)
+    tax      = (subtotal - discount) * tax_rate(region)
+    total    = round(subtotal - discount + tax, 2)
+    """
+    subtotal = line_items_total(items)
+    discount = subtotal * discount_rate(tier)
+    tax = (subtotal - discount) * tax_rate(region)
+    total = round(subtotal - discount + tax, 2)
+    return {
+        'subtotal': subtotal,
+        'discount': discount,
+        'tax': tax,
+        'total': total,
+    }
