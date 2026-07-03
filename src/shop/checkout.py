@@ -6,6 +6,7 @@ not yet applied.
 """
 
 from shop.orders import line_items_total
+from shop.pricing import discount_rate
 
 
 def final_total(items, tier, region):
@@ -15,3 +16,8 @@ def final_total(items, tier, region):
     are not yet wired in.
     """
     return line_items_total(items)
+
+
+def discounted_price(price, tier):
+    """Return price after applying the tier discount, rounded to 2 decimals."""
+    return round(price * (1 - discount_rate(tier)), 2)
