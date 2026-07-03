@@ -1,7 +1,7 @@
 """Customer-tier discount and region tax rates."""
 
 _TIER_DISCOUNTS = {'standard': 0.0, 'silver': 0.05, 'gold': 0.10}
-_REGION_TAX = {'us': 0.07, 'eu': 0.20, 'ca': 0.05}
+_REGION_TAX = {'us': 0.07, 'eu': 0.20, 'ca': 0.05, 'uk': 0.20}
 
 
 def discount_rate(tier):
