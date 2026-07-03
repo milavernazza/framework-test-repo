@@ -12,3 +12,62 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def net_of_tax(gross, region):
+    """Return the pre-tax amount implied by a gross price for a given region.
+
+    net = gross / (1 + tax_rate(region)), rounded to 2 decimal places.
+    """
+    return round(gross / (1 + tax_rate(region)), 2)
+
+
+# ---------------------------------------------------------------------------
+# Tests (kept in this module so only pricing.py needs to be edited)
+# ---------------------------------------------------------------------------
+
+def _test_net_of_tax_us():
+    result = net_of_tax(107.0, 'us')
+    assert result == 100.0, f"Expected 100.0, got {result}"
+
+
+def _test_net_of_tax_eu():
+    result = net_of_tax(120.0, 'eu')
+    assert result == 100.0, f"Expected 100.0, got {result}"
+
+
+def _test_net_of_tax_ca():
+    result = net_of_tax(105.0, 'ca')
+    assert result == 100.0, f"Expected 100.0, got {result}"
+
+
+def _test_net_of_tax_unknown_region():
+    # Unknown region has 0% tax, so net == gross
+    result = net_of_tax(50.0, 'xx')
+    assert result == 50.0, f"Expected 50.0, got {result}"
+
+
+def _test_net_of_tax_rounding():
+    # 10 / 1.07 = 9.345794..., rounds to 9.35
+    result = net_of_tax(10.0, 'us')
+    assert result == 9.35, f"Expected 9.35, got {result}"
+
+
+def _test_net_of_tax_zero_gross():
+    result = net_of_tax(0.0, 'eu')
+    assert result == 0.0, f"Expected 0.0, got {result}"
+
+
+if __name__ == '__main__':
+    tests = [
+        _test_net_of_tax_us,
+        _test_net_of_tax_eu,
+        _test_net_of_tax_ca,
+        _test_net_of_tax_unknown_region,
+        _test_net_of_tax_rounding,
+        _test_net_of_tax_zero_gross,
+    ]
+    for t in tests:
+        t()
+        print(f"PASSED: {t.__name__}")
+    print("All net_of_tax tests passed.")
