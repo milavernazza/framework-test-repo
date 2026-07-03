@@ -27,3 +27,7 @@ def test_final_total_returns_subtotal_today():
     # Baseline behaviour before the discount/tax ticket is applied.
     items = [{'price': 10.0, 'quantity': 2}, {'price': 5.5, 'quantity': 1}]
     assert final_total(items, 'standard', 'us') == 25.5
+
+
+def test_platinum_discount_rate():
+    assert discount_rate('platinum') == 0.15
