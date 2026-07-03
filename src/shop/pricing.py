@@ -12,3 +12,8 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def bulk_discount(quantity):
+    """Fractional bulk discount based on quantity (0.05 if >= 10, else 0.0)."""
+    return 0.05 if quantity >= 10 else 0.0
