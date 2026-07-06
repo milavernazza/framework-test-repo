@@ -12,3 +12,8 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def net_of_tax(gross, region):
+    """Return the pre-tax amount implied by a gross price for a region."""
+    return round(gross / (1 + tax_rate(region)), 2)
