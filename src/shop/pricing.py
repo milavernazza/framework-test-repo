@@ -12,3 +12,10 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def validate_tier(tier):
+    """Return tier if it is a known tier, else raise ValueError."""
+    if tier not in _TIER_DISCOUNTS:
+        raise ValueError(f"Unknown tier: {tier!r}")
+    return tier
