@@ -5,7 +5,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from shop.checkout import final_total
 from shop.orders import line_items_total
-from shop.pricing import discount_rate, tax_rate
+from shop.pricing import discount_rate, tax_rate, format_currency
 
 
 def test_line_items_total_sums_order():
@@ -27,3 +27,10 @@ def test_final_total_returns_subtotal_today():
     # Baseline behaviour before the discount/tax ticket is applied.
     items = [{'price': 10.0, 'quantity': 2}, {'price': 5.5, 'quantity': 1}]
     assert final_total(items, 'standard', 'us') == 25.5
+
+
+def test_format_currency_two_decimals():
+    assert format_currency(12.5) == "$12.50"
+    assert format_currency(0.0) == "$0.00"
+    assert format_currency(99.99) == "$99.99"
+    assert format_currency(1000.1) == "$1000.10"

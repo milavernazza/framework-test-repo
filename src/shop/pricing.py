@@ -12,3 +12,8 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def format_currency(amount: float) -> str:
+    """Return amount formatted as a dollar string with exactly two decimals."""
+    return f"${amount:.2f}"
