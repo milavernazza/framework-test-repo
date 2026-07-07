@@ -12,3 +12,16 @@ def discount_rate(tier):
 def tax_rate(region):
     """Fractional tax for a region (0.0 if unknown)."""
     return _REGION_TAX.get(region, 0.0)
+
+
+def percent_discount(price, pct):
+    """Return the discounted price after applying a percentage discount.
+
+    Args:
+        price: The original price.
+        pct: The discount percentage (e.g. 10 for 10%).
+
+    Returns:
+        The price after the discount is applied.
+    """
+    return price * (1 - pct / 100)
